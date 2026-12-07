@@ -2,8 +2,6 @@
 
 A mod for Slay the Spire 2. [Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3820047488).
 
-**Mostly untested.** This one hasn't been played properly with two people yet. It moves cards, relics and potions between players, and the game checks that everyone's copy of the run matches, so if something goes wrong the game can kick a player out of the run. Try it in a run you don't mind losing, and please leave a comment if anything breaks.
-
 Your partner got the relic that fits your deck, and you got the one that fits theirs. Now you can swap.
 
 ## How it works
@@ -19,6 +17,7 @@ You can trade after a fight, in a shop, and in a question mark room that gives y
 - You trade things you've already picked up, so a relic you give away has already done whatever it does when picked up.
 - Cards from another character can be traded and may not work in your deck (orbs, stars and so on). There's no warning for that yet.
 - Not during a fight. An offer has no time limit, and moving to another room clears it.
+- We've made dozens of trades with it in our own two-player runs. If something does go wrong, please leave a comment.
 - The mod's own text is in English or Simplified Chinese, following the game's language setting (Traditional Chinese too).
 
 **Co-op:** this mod changes gameplay, so everyone in the lobby needs the same version of it or the game won't let them join. Here it also does a real job: it's what keeps everyone's game in sync.
@@ -35,11 +34,9 @@ The code in this repo is under the [MIT license](LICENSE). This is an unofficial
 
 ## 简体中文
 
-**大部分功能尚未经过测试。**建议在可以接受失败的游戏中试用，遇到问题请留言。
-
 多人游戏中，与队友交换你在当前房间获得的卡牌、遗物和药水。只能同类交换：卡牌换卡牌，遗物换遗物，药水换药水。
 
-在可以交易的房间里获得了东西后，“前进”按钮旁会出现“交易”按钮。对方可以拿出自己的东西交换，也可以拒绝；对方接受之前，不会有任何东西转移。可以在战斗结束后、商店里，以及给予奖励的未知房间中交易；宝箱房间和先古之民除外，战斗中也不能交易。
+在可以交易的房间里获得了东西后，“前进”按钮旁会出现“交易”按钮。对方可以拿出自己的东西交换，也可以拒绝；对方接受之前，不会有任何东西转移。可以在战斗结束后、商店里，以及给予奖励的未知房间中交易；宝箱房间和先古之民除外，战斗中也不能交易。遇到问题请留言。
 
 多人游戏中，所有玩家都需要安装相同版本的本模组，否则无法加入。
 
