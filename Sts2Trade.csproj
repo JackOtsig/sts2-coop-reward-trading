@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Sts2Trade</AssemblyName>
+    <RootNamespace>Sts2Trade</RootNamespace>
+    <Version>0.3.2</Version>
+    <Sts2VerifiedAgainst>0.111.1</Sts2VerifiedAgainst>
+  </PropertyGroup>
+
+</Project>
