@@ -3,7 +3,7 @@
   "name": "Co-op Reward Trading",
   "author": "Jack",
   "description": "Trade the cards, relics and potions you picked up in a room with another player. Like for like only: card for card, relic for relic, potion for potion. Offered from the room after a fight, in a shop, or at a question mark room; never in a treasure room.",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "has_pck": false,
   "has_dll": true,
   "affects_gameplay": true,

@@ -53,5 +53,15 @@ internal static partial class L
             "你在这个房间没有获得可用来交换的药水，因此无法进行这次交易。",
         ["GIVE {0}"] = "交出{0}",
         ["DECLINE"] = "拒绝",
+
+        // SSMM: settings and Control Panel
+        ["Show the Trade button"] =
+            "显示交易按钮",
+        ["You can still answer offers from other players when it's hidden."] =
+            "隐藏后，你仍然可以回应其他玩家的交易请求。",
+        ["Turn down every offer"] =
+            "拒绝所有交易请求",
+        ["Offers are declined for you, without asking."] =
+            "自动拒绝交易请求，不再询问。",
     };
 }

@@ -168,6 +168,13 @@ public static class TradeSession
         {
             if (Me is not { } me || message.targetNetId != me.NetId) return;   // not for us
 
+            if (ModMenuPage.DeclineOffers)
+            {
+                Main.Logger.Info($"Declined an offer from {message.offererNetId}: offers are turned off in the settings.");
+                SendDecline(me, message.offererNetId);      // and leave any open trade dialog alone
+                return;
+            }
+
             var offered = new TradeItem(message.offererNetId, (TradeKind)message.kind,
                                         message.index, message.itemName);
 
@@ -202,6 +209,12 @@ public static class TradeSession
 
     private static void Decline(Player me, ulong offererNetId)
     {
+        SendDecline(me, offererNetId);
+        TradeDialogs.CloseAll();
+    }
+
+    private static void SendDecline(Player me, ulong offererNetId)
+    {
         try
         {
             RunManager.Instance.NetService.SendMessage(new Sts2TradeDeclineMessage
@@ -211,8 +224,6 @@ public static class TradeSession
             });
         }
         catch (Exception ex) { Main.Logger.Warn($"Could not send the decline: {ex.Message}"); }
-
-        TradeDialogs.CloseAll();
     }
 
     /// <summary>

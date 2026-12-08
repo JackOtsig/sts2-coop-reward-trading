@@ -67,7 +67,7 @@ internal static class TradeButton
     private static void Tick()
     {
         int count = 0;
-        bool show = TradeSession.IsMultiplayer && RoomAcquisitions.CanTradeHere && !TradeDialogs.IsOpen &&
+        bool show = ModMenuPage.ShowTradeButton && TradeSession.IsMultiplayer && RoomAcquisitions.CanTradeHere && !TradeDialogs.IsOpen &&
                     TradeSession.Me is { } me && (count = RoomAcquisitions.Offerable(me).Count) > 0;
         if (!show) { Hide(); return; }
 
