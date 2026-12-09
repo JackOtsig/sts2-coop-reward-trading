@@ -57,11 +57,35 @@ internal static partial class L
         // SSMM: settings and Control Panel
         ["Show the Trade button"] =
             "显示交易按钮",
-        ["You can still answer offers from other players when it's hidden."] =
-            "隐藏后，你仍然可以回应其他玩家的交易请求。",
+        ["When it's hidden, you can still answer offers, and start a trade from the Control Panel."] =
+            "隐藏后，你仍然可以回应交易请求，也可以从控制面板发起交易。",
+        ["Trade button"] = "交易按钮",
+        ["Move the button left"] = "向左移动按钮",
+        ["For when it covers something. 0 is right next to Proceed."] =
+            "如果按钮挡住了其他东西，可以移动它。0 表示紧挨着“前进”按钮。",
+        ["Move the button up"] = "向上移动按钮",
+        ["What you trade (offers of the rest are turned down)"] = "交易哪些东西（其余的请求会自动拒绝）",
+        ["Cards"] = "卡牌",
+        ["Relics"] = "遗物",
+        ["Potions"] = "药水",
+        ["Where you trade (elsewhere, offers are turned down)"] = "在哪里交易（在其他地方会自动拒绝请求）",
+        ["After fights"] = "战斗结束后",
+        ["In shops"] = "商店里",
+        ["In question mark rooms"] = "？房间中",
+        ["Offers"] = "交易请求",
         ["Turn down every offer"] =
             "拒绝所有交易请求",
         ["Offers are declined for you, without asking."] =
             "自动拒绝交易请求，不再询问。",
+        ["Turn down offers you can't match"] = "拒绝无法交换的请求",
+        ["Only asks you when you have something of the same kind from this room to give back."] =
+            "只有当你在这个房间获得了可用来交换的同类物品时，才会询问你。",
+        ["Say when your offer is sent"] = "发送交易请求后提示",
+        ["You're always told when an offer is turned down."] = "交易请求被拒绝时，始终会通知你。",
+        ["Start a trade"] = "发起交易",
+        ["The same as the Trade button."] = "与交易按钮的作用相同。",
+        ["Close this menu to choose a player."] = "关闭此菜单，然后选择一名玩家。",
+        ["Your settings for this mod leave out what you got in this room."] =
+            "按照你对本模组的设置，你在这个房间获得的东西不参与交易。",
     };
 }

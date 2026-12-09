@@ -78,50 +78,42 @@ public static class TradeSession
 
     // ------------------------------------------------------------------ initiating
 
-    /// <summary>Entry point from the top-bar button.</summary>
+    /// <summary>Why this player can't start a trade right now, or null when they can.</summary>
+    public static string? WhyNot()
+    {
+        if (Me is not { } me || !IsMultiplayer) return L.T("Trading needs another player in the run.");
+        if (RoomAcquisitions.InCombat) return L.T("You can't trade during a fight. Finish it first.");
+
+        // Chest rooms and Ancients land here by design.
+        if (!RoomAcquisitions.CanTradeHere)
+            return L.T("You can't trade here. You can trade after a fight, in a shop, and in a question " +
+                       "mark room, but not in a treasure room or at an Ancient.");
+
+        if (RoomAcquisitions.Offerable(me).Count == 0)
+            return RoomAcquisitions.Offerable(me, ignoreSettings: true).Count > 0
+                ? L.T("Your settings for this mod leave out what you got in this room.")
+                : L.T("You have not picked anything up in this room yet. You can only trade things " +
+                      "you got here.");
+
+        return RunAccess.State!.Players.Count > 1 ? null : L.T("There is nobody else in this run.");
+    }
+
+    /// <summary>Entry point from the Trade button and SSMM's Control Panel.</summary>
     public static void Begin()
     {
         try
         {
             if (Me is not { } me) return;
 
-            if (!IsMultiplayer)
+            if (WhyNot() is { } why)
             {
-                TradeDialogs.Notice(L.T("TRADE"), L.T("Trading needs another player in the run."));
-                return;
-            }
-
-            if (RoomAcquisitions.InCombat)
-            {
-                TradeDialogs.Notice(L.T("TRADE"), L.T("You can't trade during a fight. Finish it first."));
-                return;
-            }
-
-            if (!RoomAcquisitions.CanTradeHere)
-            {
-                // Chest rooms and Ancients land here by design.
-                TradeDialogs.Notice(L.T("TRADE"),
-                    L.T("You can't trade here. You can trade after a fight, in a shop, and in a question " +
-                        "mark room, but not in a treasure room or at an Ancient."));
+                TradeDialogs.Notice(L.T("TRADE"), why);
                 return;
             }
 
             var mine = RoomAcquisitions.Offerable(me);
-            if (mine.Count == 0)
-            {
-                TradeDialogs.Notice(L.T("TRADE"),
-                    L.T("You have not picked anything up in this room yet. You can only trade things " +
-                        "you got here."));
-                return;
-            }
-
             var others = RunAccess.State!.Players
                 .Where(p => p.NetId != me.NetId).ToList();
-            if (others.Count == 0)
-            {
-                TradeDialogs.Notice(L.T("TRADE"), L.T("There is nobody else in this run."));
-                return;
-            }
 
             TradeDialogs.PickPartner(others, partner =>
                 TradeDialogs.PickOffer(partner, mine, item => SendOffer(partner, item)));
@@ -151,8 +143,11 @@ public static class TradeSession
             RunManager.Instance.NetService.SendMessage(message);
             Main.Logger.Info($"Offered {item} to {partner.NetId}.");
 
-            TradeDialogs.Notice(L.T("OFFER SENT"),
-                L.F("Waiting for {0} to put something up in return.", NameOf(partner)));
+            if (ModMenuPage.TellOfferSent)
+                TradeDialogs.Notice(L.T("OFFER SENT"),
+                    L.F("Waiting for {0} to put something up in return.", NameOf(partner)));
+            else
+                TradeDialogs.CloseAll();
         }
         catch (Exception ex)
         {
@@ -168,19 +163,20 @@ public static class TradeSession
         {
             if (Me is not { } me || message.targetNetId != me.NetId) return;   // not for us
 
-            if (ModMenuPage.DeclineOffers)
-            {
-                Main.Logger.Info($"Declined an offer from {message.offererNetId}: offers are turned off in the settings.");
-                SendDecline(me, message.offererNetId);      // and leave any open trade dialog alone
-                return;
-            }
-
             var offered = new TradeItem(message.offererNetId, (TradeKind)message.kind,
                                         message.index, message.itemName);
 
             // Only things THIS player picked up in THIS room, and only the matching kind.
             var matching = RoomAcquisitions.Offerable(me)
                 .Where(i => i.Kind == offered.Kind).ToList();
+
+            if (ModMenuPage.DeclineOffers || (ModMenuPage.DeclineUnmatched && matching.Count == 0) ||
+                (RoomAcquisitions.CurrentRoom is { } room && !ModMenuPage.Wants(offered.Kind, room)))
+            {
+                Main.Logger.Info($"Declined {offered} for this player, as their settings say.");
+                SendDecline(me, message.offererNetId);      // and leave any open trade dialog alone
+                return;
+            }
 
             string offererName = RunAccess.State!.Players
                 .FirstOrDefault(p => p.NetId == message.offererNetId) is { } offerer

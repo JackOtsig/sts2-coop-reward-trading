@@ -121,10 +121,11 @@ public static class RoomAcquisitions
     }
 
     /// <summary>
-    /// Everything you gained in this room that you still actually hold, as live inventory slots.
-    /// Resolving late means a traded-away or used item simply stops being offerable.
+    /// Everything you gained in this room that you still actually hold, as live inventory slots, minus
+    /// what your settings leave out. Resolving late means a traded-away or used item simply stops being
+    /// offerable, and a changed setting counts straight away.
     /// </summary>
-    public static List<TradeItem> Offerable(Player me)
+    public static List<TradeItem> Offerable(Player me, bool ignoreSettings = false)
     {
         var result = new List<TradeItem>();
 
@@ -134,7 +135,8 @@ public static class RoomAcquisitions
 
         var used = new HashSet<(TradeKind, int)>();
 
-        foreach (var entry in _entries.Where(e => e.RoomSerial == serial))
+        foreach (var entry in _entries.Where(e => e.RoomSerial == serial &&
+                                                  (ignoreSettings || ModMenuPage.Wants(e.Kind, room))))
         {
             int count = SlotCount(me, entry.Kind);
             for (int i = 0; i < count; i++)

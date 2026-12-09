@@ -1,23 +1,111 @@
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using MegaCrit.Sts2.Core.Rooms;
+using ModMenu;
 using Sts2Loc;
 
 namespace Sts2Trade;
 
 /// <summary>
-/// Co-op Reward Trading in SSMM. Both settings only affect this player.
+/// Co-op Reward Trading in SSMM. Every setting is about what this player sees, offers or answers, so players can have
+/// different ones. The swap itself runs on every player's machine and must never read them: that would desync the run.
 /// SSMM (Slay the Spire Mod Menu) finds this class by its name, so nothing here needs it: public
 /// properties are settings, and methods with a DisplayName are buttons in its Control Panel.
 /// Without SSMM, the settings keep the values below.
 /// </summary>
 internal static class ModMenuPage
 {
+    // ------------------------------------------------------------------ the button
+
+    [Category("Trade button")]
     [DisplayName("Show the Trade button")]
-    [Description("You can still answer offers from other players when it's hidden.")]
+    [Description("When it's hidden, you can still answer offers, and start a trade from the Control Panel.")]
     public static bool ShowTradeButton { get; set; } = true;
 
+    [Category("Trade button")]
+    [DisplayName("Move the button left")]
+    [Description("For when it covers something. 0 is right next to Proceed.")]
+    [Range(0, 1000), Setting(Step = 20)]
+    public static int MoveLeft { get; set; } = 0;
+
+    [Category("Trade button")]
+    [DisplayName("Move the button up")]
+    [Range(0, 800), Setting(Step = 20)]
+    public static int MoveUp { get; set; } = 0;
+
+    // ------------------------------------------------------------------ what and where
+
+    [Category("What you trade (offers of the rest are turned down)")]
+    [DisplayName("Cards")]
+    public static bool TradeCards { get; set; } = true;
+
+    [Category("What you trade (offers of the rest are turned down)")]
+    [DisplayName("Relics")]
+    public static bool TradeRelics { get; set; } = true;
+
+    [Category("What you trade (offers of the rest are turned down)")]
+    [DisplayName("Potions")]
+    public static bool TradePotions { get; set; } = true;
+
+    [Category("Where you trade (elsewhere, offers are turned down)")]
+    [DisplayName("After fights")]
+    public static bool TradeAfterFights { get; set; } = true;
+
+    [Category("Where you trade (elsewhere, offers are turned down)")]
+    [DisplayName("In shops")]
+    public static bool TradeInShops { get; set; } = true;
+
+    [Category("Where you trade (elsewhere, offers are turned down)")]
+    [DisplayName("In question mark rooms")]
+    public static bool TradeInEvents { get; set; } = true;
+
+    // ------------------------------------------------------------------ offers
+
+    [Category("Offers")]
     [DisplayName("Turn down every offer")]
     [Description("Offers are declined for you, without asking.")]
     public static bool DeclineOffers { get; set; } = false;
+
+    [Category("Offers")]
+    [DisplayName("Turn down offers you can't match")]
+    [Description("Only asks you when you have something of the same kind from this room to give back.")]
+    public static bool DeclineUnmatched { get; set; } = false;
+
+    [Category("Offers")]
+    [DisplayName("Say when your offer is sent")]
+    [Description("You're always told when an offer is turned down.")]
+    public static bool TellOfferSent { get; set; } = true;
+
+    // ------------------------------------------------------------------ Control Panel
+
+    [DisplayName("Start a trade")]
+    [Description("The same as the Trade button.")]
+    [Action(BlockedBy = nameof(WhyNotTrade))]
+    public static string StartTrade()
+    {
+        if (WhyNotTrade() is { } why) return why;       // SSMM 0.1 doesn't ask BlockedBy
+        TradeSession.Begin();
+        return L.T("Close this menu to choose a player.");
+    }
+
+    private static string? WhyNotTrade() => TradeSession.WhyNot();
+
+    // ------------------------------------------------------------------ for the rest of the mod
+
+    /// <summary>Whether this player wants to trade this kind of thing in this room.</summary>
+    internal static bool Wants(TradeKind kind, AbstractRoom room) =>
+        kind switch
+        {
+            TradeKind.Card => TradeCards,
+            TradeKind.Relic => TradeRelics,
+            _ => TradePotions,
+        }
+        && room.RoomType switch
+        {
+            RoomType.Shop => TradeInShops,
+            RoomType.Event => TradeInEvents,
+            _ => TradeAfterFights,
+        };
 
     internal static string Translate(string english) => L.T(english);
 }

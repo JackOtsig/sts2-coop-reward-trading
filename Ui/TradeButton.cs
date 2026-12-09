@@ -22,8 +22,9 @@ namespace Sts2Trade.Ui;
 ///
 /// WHERE: just left of whichever NProceedButton is visible (rewards screen, shop, combat room,
 /// rest site...). Event rooms have no Proceed button (leaving is an event option), so then it sits
-/// where Proceed usually is, bottom right. Built from the game's own popup button (Chrome) on its
-/// own CanvasLayer, parented to NRun so it goes away with the run.
+/// where Proceed usually is, bottom right. Players can move it left and up from there (ModMenuPage).
+/// Built from the game's own popup button (Chrome) on its own CanvasLayer, parented to NRun so it goes
+/// away with the run.
 /// </summary>
 internal static class TradeButton
 {
@@ -116,7 +117,7 @@ internal static class TradeButton
             var screen = _button.GetViewportRect().Size;
             at = new Vector2(screen.X - size.X - 380f, screen.Y - size.Y - 70f);
         }
-        _button.GlobalPosition = at;
+        _button.GlobalPosition = (at - new Vector2(ModMenuPage.MoveLeft, ModMenuPage.MoveUp)).Max(Vector2.Zero);
     }
 
     /// <summary>The first Proceed button that's actually on screen, searching the run's UI.</summary>

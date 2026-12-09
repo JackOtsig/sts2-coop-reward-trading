@@ -20,6 +20,17 @@ You can trade after a fight, in a shop, and in a question mark room that gives y
 - We've made dozens of trades with it in our own two-player runs. If something does go wrong, please leave a comment.
 - The mod's own text is in English or Simplified Chinese, following the game's language setting (Traditional Chinese too).
 
+## Settings
+
+You can change these with [SSMM (Slay the Spire Mod Menu)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852639375). Without it, the mod works as described above.
+
+- Hide the Trade button, or move it if it covers something. You can also start a trade from SSMM's Control Panel.
+- Choose what you trade (cards, relics, potions) and where (after fights, in shops, in question mark rooms). Other offers are turned down for you.
+- Turn down every offer, or only the ones you have nothing to give back for.
+- Skip the message that your offer was sent.
+
+Everyone chooses these for themselves.
+
 **Co-op:** this mod changes gameplay, so everyone in the lobby needs the same version of it or the game won't let them join. Here it also does a real job: it's what keeps everyone's game in sync.
 
 ## Building
@@ -37,6 +48,8 @@ The code in this repo is under the [MIT license](LICENSE). This is an unofficial
 多人游戏中，与队友交换你在当前房间获得的卡牌、遗物和药水。只能同类交换：卡牌换卡牌，遗物换遗物，药水换药水。
 
 在可以交易的房间里获得了东西后，“前进”按钮旁会出现“交易”按钮。对方可以拿出自己的东西交换，也可以拒绝；对方接受之前，不会有任何东西转移。可以在战斗结束后、商店里，以及给予奖励的未知房间中交易；宝箱房间和先古之民除外，战斗中也不能交易。遇到问题请留言。
+
+安装 [SSMM（Slay the Spire Mod Menu）](https://steamcommunity.com/sharedfiles/filedetails/?id=3852639375)后可以调整设置：隐藏或移动交易按钮、交易哪些东西、在哪里交易，以及自动拒绝哪些请求。每位玩家的设置只影响自己。不安装 SSMM 也可以正常使用本模组。
 
 多人游戏中，所有玩家都需要安装相同版本的本模组，否则无法加入。
 
