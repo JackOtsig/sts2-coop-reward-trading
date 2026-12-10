@@ -6,130 +6,85 @@ using Sts2Loc;
 
 namespace Sts2Trade.Ui;
 
+using Ui = Sts2Ui.Ui;
+using Kind = Sts2Ui.Kind;
+
 /// <summary>
 /// The three dialogs: pick a partner, pick what to offer, and respond to an incoming offer.
 ///
-/// All of them are plain composed Controls parented to NRun, not game modals. NModalContainer.Add
-/// hard-casts to IScreenContext, which a mod cannot implement safely (no Godot source generators
-/// under Microsoft.NET.Sdk), so the modal stack is avoided entirely -- the same decision the stamp
-/// screens made.
+/// All of them are the shared dialog (src/Shared/Ui.cs) on its own CanvasLayer under NRun, not game modals.
+/// NModalContainer.Add hard-casts to IScreenContext, which a mod cannot implement safely (no Godot source generators
+/// under Microsoft.NET.Sdk), so the modal stack is avoided entirely -- the same decision the stamp screens made.
+/// Choices (players, items, things to give) are full-width buttons in the dialog's content; Cancel and Decline sit in
+/// the button row.
 ///
 /// Nothing in here touches game state. Selecting an item only produces a TradeItem descriptor; the
 /// actual swap happens inside the replicated action. That separation is what keeps co-op safe.
 /// </summary>
 internal static class TradeDialogs
 {
-    private const string PanelName = "Sts2TradePanel";
-
-    private static Control? Host => NRun.Instance;
+    private static Ui.Dialog? _open;
 
     /// <summary>A trade dialog is on screen (the Trade button hides meanwhile).</summary>
-    public static bool IsOpen =>
-        Host?.GetNodeOrNull<Control>(PanelName) is { } open && GodotObject.IsInstanceValid(open);
+    public static bool IsOpen => _open is { IsOpen: true };
 
     public static void CloseAll()
     {
-        if (Host is null) return;
-        if (Host.GetNodeOrNull<Control>(PanelName) is { } open && GodotObject.IsInstanceValid(open))
-        {
-            open.GetParent()?.RemoveChild(open);
-            open.QueueFree();
-        }
+        _open?.Close();
+        _open = null;
     }
 
-    private static Control Open(string heading, string body)
+    private static Ui.Dialog? Open(string heading, string body)
     {
         CloseAll();
-
-        var panel = new Control
-        {
-            Name = PanelName,
-            AnchorRight = 1f, AnchorBottom = 1f,
-            MouseFilter = Control.MouseFilterEnum.Stop,
-        };
-
-        panel.AddChild(new ColorRect
-        {
-            Color = new Color(0f, 0f, 0f, 0.8f),
-            AnchorRight = 1f, AnchorBottom = 1f,
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-        });
-
-        var frame = new Control
-        {
-            AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
-            OffsetLeft = -380f, OffsetRight = 380f, OffsetTop = -300f, OffsetBottom = 300f,
-        };
-        panel.AddChild(frame);
-        frame.AddChild(Chrome.Panel());
-
-        var column = new VBoxContainer
-        {
-            AnchorRight = 1f, AnchorBottom = 1f,
-            OffsetLeft = 24f, OffsetTop = 20f, OffsetRight = -24f, OffsetBottom = -20f,
-        };
-        frame.AddChild(column);
-
-        column.AddChild(Chrome.Heading(heading));
-        column.AddChild(Chrome.Body(body));
-
-        var list = new VBoxContainer
-        {
-            Name = "List",
-            SizeFlagsVertical = Control.SizeFlags.ExpandFill,
-            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-        };
-
-        var scroll = new ScrollContainer
-        {
-            SizeFlagsVertical = Control.SizeFlags.ExpandFill,
-            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-        };
-        column.AddChild(scroll);
-        scroll.AddChild(list);
-
-        Host?.AddChild(panel);
-        return list;
+        if (NRun.Instance is not { } host) return null;
+        _open = new Ui.Dialog(host, heading, body, width: 760);
+        _open.Content.AddThemeConstantOverride("separation", 12);
+        return _open;
     }
+
+    // One choice in the list: a full-width button (a VBox child fills the width by default).
+    // shortcut: no scrolling, fine for the handful of things one room gives; wrap Content in a ScrollContainer if lists grow.
+    private static void Choice(Ui.Dialog dialog, string text, Action onPressed) =>
+        dialog.Content.AddChild(Ui.Button(text, onPressed));
 
     /// <summary>A bare message with just a dismiss button.</summary>
     public static void Notice(string heading, string body)
     {
-        var list = Open(heading, body);
-        list.AddChild(Chrome.Button(L.T("OK"), CloseAll, primary: true));
+        Open(heading, body)?.Add(L.T("Ok"), CloseAll, Kind.Primary);
     }
 
     /// <summary>Step 1: who do you want to trade with?</summary>
     public static void PickPartner(List<Player> others, Action<Player> onPicked)
     {
-        var list = Open(L.T("TRADE WITH"), L.T("Choose a player. They will be asked to put up something of " +
+        var dialog = Open(L.T("Trade With"), L.T("Choose a player. They will be asked to put up something of " +
                                               "the same kind in return."));
+        if (dialog is null) return;
 
         foreach (var player in others)
         {
             var captured = player;
-            list.AddChild(Chrome.Button(TradeSession.NameOf(captured),
-                () => onPicked(captured), primary: true));
+            Choice(dialog, TradeSession.NameOf(captured), () => onPicked(captured));
         }
 
-        list.AddChild(Chrome.Button(L.T("CANCEL"), CloseAll));
+        dialog.Add(L.T("Cancel"), CloseAll, Kind.Cancel);
     }
 
     /// <summary>Step 2: what do you want to offer?</summary>
     public static void PickOffer(Player partner, List<TradeItem> items, Action<TradeItem> onPicked)
     {
-        var list = Open(L.F("OFFER TO {0}", TradeSession.NameOf(partner)),
+        var dialog = Open(L.F("Offer to {0}", TradeSession.NameOf(partner)),
             L.T("Pick one of the things you picked up in this room. " +
                 "Cards trade for cards, relics for relics, potions for potions."));
+        if (dialog is null) return;
 
         foreach (var item in items)
         {
             var captured = item;
-            list.AddChild(Chrome.Button(KindAndName(captured),
-                () => onPicked(captured), primary: true));
+            Choice(dialog, KindAndName(captured), () => onPicked(captured));
         }
 
-        list.AddChild(Chrome.Button(L.T("CANCEL"), CloseAll));
+        dialog.Add(L.T("Cancel"), CloseAll, Kind.Cancel);
     }
 
     /// <summary>
@@ -157,16 +112,16 @@ internal static class TradeDialogs
                 _ => L.T("You have no potion from this room to trade back, so this one cannot go ahead."),
             };
 
-        var list = Open(L.T("TRADE REQUEST"), offer + "\n\n" + next);
+        var dialog = Open(L.T("Trade Request"), offer + "\n\n" + next);
+        if (dialog is null) return;
 
         foreach (var item in myMatching)
         {
             var captured = item;
-            list.AddChild(Chrome.Button(L.F("GIVE {0}", captured.DisplayName()),
-                () => onAccept(captured), primary: true));
+            Choice(dialog, L.F("Give {0}", captured.DisplayName()), () => onAccept(captured));
         }
 
-        list.AddChild(Chrome.Button(L.T("DECLINE"), onDecline));
+        dialog.Add(L.T("Decline"), onDecline, Kind.Cancel);
     }
 
     private static string KindAndName(TradeItem item) => item.Kind switch

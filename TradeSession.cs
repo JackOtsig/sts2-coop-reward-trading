@@ -107,7 +107,7 @@ public static class TradeSession
 
             if (WhyNot() is { } why)
             {
-                TradeDialogs.Notice(L.T("TRADE"), why);
+                TradeDialogs.Notice(L.T("Trade"), why);
                 return;
             }
 
@@ -144,7 +144,7 @@ public static class TradeSession
             Main.Logger.Info($"Offered {item} to {partner.NetId}.");
 
             if (ModMenuPage.TellOfferSent)
-                TradeDialogs.Notice(L.T("OFFER SENT"),
+                TradeDialogs.Notice(L.T("Offer Sent"),
                     L.F("Waiting for {0} to put something up in return.", NameOf(partner)));
             else
                 TradeDialogs.CloseAll();
@@ -200,7 +200,7 @@ public static class TradeSession
 
         _outgoing = null;
         Main.Logger.Info($"Player {message.declinerNetId} declined the trade.");
-        TradeDialogs.Notice(L.T("TRADE DECLINED"), L.T("They turned the offer down."));
+        TradeDialogs.Notice(L.T("Trade Declined"), L.T("They turned the offer down."));
     }
 
     private static void Decline(Player me, ulong offererNetId)

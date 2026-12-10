@@ -33,6 +33,12 @@ Everyone chooses these for themselves.
 
 **Co-op:** this mod changes gameplay, so everyone in the lobby needs the same version of it or the game won't let them join. Here it also does a real job: it's what keeps everyone's game in sync.
 
+![](docs/image.png)
+
+![](docs/01-ssmm-trade-request.png)
+
+![](docs/02-ssmm-ssmm-sts2trade.png)
+
 ## Building
 
 You need the .NET 9 SDK. Run `dotnet build -c Release`. It uses your installed copy of the game if it finds one, and public reference assemblies if it doesn't. The mod is `bin/Release/net9.0/Sts2Trade.dll` plus `Sts2Trade.json`.

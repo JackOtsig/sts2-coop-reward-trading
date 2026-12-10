@@ -6,6 +6,9 @@ using Sts2Loc;
 
 namespace Sts2Trade.Ui;
 
+using Ui = Sts2Ui.Ui;
+using Kind = Sts2Ui.Kind;
+
 /// <summary>
 /// The Trade button, next to Proceed, shown only when you can actually trade (0.3.0).
 ///
@@ -23,7 +26,7 @@ namespace Sts2Trade.Ui;
 /// WHERE: just left of whichever NProceedButton is visible (rewards screen, shop, combat room,
 /// rest site...). Event rooms have no Proceed button (leaving is an event option), so then it sits
 /// where Proceed usually is, bottom right. Players can move it left and up from there (ModMenuPage).
-/// Built from the game's own popup button (Chrome) on its own CanvasLayer, parented to NRun so it goes
+/// A shared-style primary button (src/Shared/Ui.cs) on its own CanvasLayer, parented to NRun so it goes
 /// away with the run.
 /// </summary>
 internal static class TradeButton
@@ -31,7 +34,7 @@ internal static class TradeButton
     private const string LayerName = "Sts2TradeButtonLayer";
 
     private static CanvasLayer? _layer;
-    private static Control? _button;
+    private static Button? _button;
     private static string _text = "";
     private static int _generation;
 
@@ -73,8 +76,8 @@ internal static class TradeButton
         if (!show) { Hide(); return; }
 
         if (!Ensure()) return;
-        string text = count > 1 ? L.F("TRADE ({0})", count) : L.T("TRADE");
-        if (text != _text) { LabelHelp.SetText(_button!, text); _text = text; }
+        string text = count > 1 ? L.F("Trade ({0})", count) : L.T("Trade");
+        if (text != _text) { _button!.Text = text; _button.ResetSize(); _text = text; }
         Place();
         _layer!.Visible = true;
     }
@@ -88,11 +91,14 @@ internal static class TradeButton
             return true;
 
         _layer = new CanvasLayer { Layer = 60, Name = LayerName, Visible = false };
-        _button = Chrome.Button(L.T("TRADE"), TradeSession.Begin, primary: true);
+        _button = Ui.Button(L.T("Trade"), TradeSession.Begin, Kind.Primary);
         _button.TooltipText = L.T("Trade something you picked up in this room with another player");
-        _layer.AddChild(_button);
+        // A CanvasLayer isn't a Control, so the theme goes on a holder that takes no clicks itself.
+        var holder = new Control { Theme = Ui.Theme, MouseFilter = Control.MouseFilterEnum.Ignore };
+        holder.AddChild(_button);
+        _layer.AddChild(holder);
         run.AddChild(_layer);
-        _text = L.T("TRADE");
+        _text = L.T("Trade");
         return true;
     }
 

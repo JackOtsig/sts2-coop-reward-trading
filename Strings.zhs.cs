@@ -6,8 +6,8 @@ internal static partial class L
     private static readonly Dictionary<string, string> Zhs = new()
     {
         // The Trade button
-        ["TRADE"] = "交易",
-        ["TRADE ({0})"] = "交易（{0}）",
+        ["Trade"] = "交易",
+        ["Trade ({0})"] = "交易（{0}）",
         ["Trade something you picked up in this room with another player"] = "与另一名玩家交易你在这个房间获得的东西",
 
         // Why a trade can't start
@@ -21,26 +21,26 @@ internal static partial class L
 
         // Picking a partner and an item
         ["Player {0}"] = "玩家{0}",
-        ["TRADE WITH"] = "选择交易对象",
+        ["Trade With"] = "选择交易对象",
         ["Choose a player. They will be asked to put up something of the same kind in return."] =
             "选择一名玩家。对方需要拿出同类物品作为交换。",
-        ["OFFER TO {0}"] = "向{0}提出交易",
+        ["Offer to {0}"] = "向{0}提出交易",
         ["Pick one of the things you picked up in this room. Cards trade for cards, relics for relics, potions for potions."] =
             "从你在这个房间获得的东西中选一件。卡牌换卡牌，遗物换遗物，药水换药水。",
         ["Card: {0}"] = "卡牌：{0}",
         ["Relic: {0}"] = "遗物：{0}",
         ["Potion: {0}"] = "药水：{0}",
-        ["OK"] = "确定",
-        ["CANCEL"] = "取消",
+        ["Ok"] = "确定",
+        ["Cancel"] = "取消",
 
         // Waiting on the answer
-        ["OFFER SENT"] = "交易请求已发送",
+        ["Offer Sent"] = "交易请求已发送",
         ["Waiting for {0} to put something up in return."] = "等待{0}拿出东西作为交换……",
-        ["TRADE DECLINED"] = "交易被拒绝",
+        ["Trade Declined"] = "交易被拒绝",
         ["They turned the offer down."] = "对方拒绝了你的交易请求。",
 
         // The other player's screen
-        ["TRADE REQUEST"] = "交易请求",
+        ["Trade Request"] = "交易请求",
         ["{0} offers you a card: {1}."] = "{0}想和你交易一张卡牌：{1}。",
         ["{0} offers you a relic: {1}."] = "{0}想和你交易一件遗物：{1}。",
         ["{0} offers you a potion: {1}."] = "{0}想和你交易一瓶药水：{1}。",
@@ -51,8 +51,8 @@ internal static partial class L
             "你在这个房间没有获得可用来交换的遗物，因此无法进行这次交易。",
         ["You have no potion from this room to trade back, so this one cannot go ahead."] =
             "你在这个房间没有获得可用来交换的药水，因此无法进行这次交易。",
-        ["GIVE {0}"] = "交出{0}",
-        ["DECLINE"] = "拒绝",
+        ["Give {0}"] = "交出{0}",
+        ["Decline"] = "拒绝",
 
         // SSMM: settings and Control Panel
         ["Show the Trade button"] =
