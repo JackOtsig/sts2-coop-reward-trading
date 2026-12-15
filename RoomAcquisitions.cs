@@ -70,7 +70,9 @@ public static class RoomAcquisitions
     /// <summary>Mid-fight trades were never meant to happen, and 0.1.0 didn't stop them.</summary>
     public static bool InCombat => CombatManager.Instance is { IsInProgress: true };
 
-    public static bool CanTradeHere => !InCombat && IsTradeableRoom(CurrentRoom);
+    /// <summary>With "anything, anywhere" on, every room counts: only a fight stops a trade.</summary>
+    public static bool CanTradeHere =>
+        !InCombat && (ModMenuPage.TradeAnything ? CurrentRoom is not null : IsTradeableRoom(CurrentRoom));
 
     internal static bool Resolve(out string? error)
     {
@@ -123,11 +125,25 @@ public static class RoomAcquisitions
     /// <summary>
     /// Everything you gained in this room that you still actually hold, as live inventory slots, minus
     /// what your settings leave out. Resolving late means a traded-away or used item simply stops being
-    /// offerable, and a changed setting counts straight away.
+    /// offerable, and a changed setting counts straight away. With "anything, anywhere" on, it's everything you
+    /// hold instead, outside a fight.
     /// </summary>
     public static List<TradeItem> Offerable(Player me, bool ignoreSettings = false)
     {
         var result = new List<TradeItem>();
+
+        if (ModMenuPage.TradeAnything)
+        {
+            if (InCombat || CurrentRoom is null) return result;
+            foreach (var kind in new[] { TradeKind.Relic, TradeKind.Potion, TradeKind.Card })
+            {
+                if (!ignoreSettings && !ModMenuPage.Trades(kind)) continue;
+                for (int i = 0; i < SlotCount(me, kind); i++)
+                    if (TradeItem.NameAt(me, kind, i) is { Length: > 0 } id)      // "" is an empty potion slot
+                        result.Add(new TradeItem(me.NetId, kind, i, id));
+            }
+            return result;
+        }
 
         var room = CurrentRoom;
         if (room is null || !IsTradeableRoom(room)) return result;

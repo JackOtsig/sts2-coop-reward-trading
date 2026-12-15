@@ -61,8 +61,10 @@ internal static partial class L
             "隱藏後，你仍然可以回應交易請求，也可以從控制面板發起交易。",
         ["Trade button"] = "交易按鈕",
         ["Move the button left"] = "向左移動按鈕",
-        ["For when it covers something. 0 is right next to Proceed."] =
-            "如果按鈕擋住了其他東西，可以移動它。0 表示緊挨著“前進”按鈕。",
+        ["For when it covers something. 0 is just above Proceed."] =
+            "如果按鈕擋住了其他東西，可以移動它。0 表示在“前進”按鈕正上方。",
+        ["Trade one of the {0} things you picked up in this room with another player"] =
+            "從你在這個房間獲得的{0}樣東西里選一樣，與其他玩家交易",
         ["Move the button up"] = "向上移動按鈕",
         ["What you trade (offers of the rest are turned down)"] = "交易哪些東西（其餘的請求會自動拒絕）",
         ["Cards"] = "卡牌",
@@ -87,5 +89,15 @@ internal static partial class L
         ["Close this menu to choose a player."] = "關閉此選單，然後選擇一名玩家。",
         ["Your settings for this mod leave out what you got in this room."] =
             "按照你對本模組的設定，你在這個房間獲得的東西不參與交易。",
+        // Anything, anywhere
+        ["Anything you have, anywhere"] = "交易任何東西，在任何地方",
+        ["Not only what you got in this room: everything you hold, at any time outside a fight. The other player needs this on too to give you something older back."] =
+            "不只是在這個房間獲得的東西：戰鬥之外隨時可以交易你擁有的一切。對方也需要開啟此項，才能用較早獲得的東西和你交換。",
+        ["Not used while you trade anything, anywhere."] = "開啟“交易任何東西，在任何地方”時不使用此項。",
+        ["Trade something you have with another player"] = "與另一名玩家交易你擁有的東西",
+        ["Pick one of the things you have. Cards trade for cards, relics for relics, potions for potions."] =
+            "從你擁有的東西中選一件。卡牌換卡牌，遺物換遺物，藥水換藥水。",
+        ["You have nothing of the same kind to trade back, so this one cannot go ahead."] =
+            "你沒有可用來交換的同類物品，因此無法進行這次交易。",
     };
 }

@@ -24,7 +24,7 @@ internal static class ModMenuPage
 
     [Category("Trade button")]
     [DisplayName("Move the button left")]
-    [Description("For when it covers something. 0 is right next to Proceed.")]
+    [Description("For when it covers something. 0 is just above Proceed.")]
     [Range(0, 1000), Setting(Step = 20)]
     public static int MoveLeft { get; set; } = 0;
 
@@ -34,6 +34,12 @@ internal static class ModMenuPage
     public static int MoveUp { get; set; } = 0;
 
     // ------------------------------------------------------------------ what and where
+
+    [Category("What you trade (offers of the rest are turned down)")]
+    [DisplayName("Anything you have, anywhere")]
+    [Description("Not only what you got in this room: everything you hold, at any time outside a fight. " +
+                 "The other player needs this on too to give you something older back.")]
+    public static bool TradeAnything { get; set; } = false;
 
     [Category("What you trade (offers of the rest are turned down)")]
     [DisplayName("Cards")]
@@ -48,15 +54,15 @@ internal static class ModMenuPage
     public static bool TradePotions { get; set; } = true;
 
     [Category("Where you trade (elsewhere, offers are turned down)")]
-    [DisplayName("After fights")]
+    [DisplayName("After fights"), Setting(BlockedBy = nameof(Anywhere))]
     public static bool TradeAfterFights { get; set; } = true;
 
     [Category("Where you trade (elsewhere, offers are turned down)")]
-    [DisplayName("In shops")]
+    [DisplayName("In shops"), Setting(BlockedBy = nameof(Anywhere))]
     public static bool TradeInShops { get; set; } = true;
 
     [Category("Where you trade (elsewhere, offers are turned down)")]
-    [DisplayName("In question mark rooms")]
+    [DisplayName("In question mark rooms"), Setting(BlockedBy = nameof(Anywhere))]
     public static bool TradeInEvents { get; set; } = true;
 
     // ------------------------------------------------------------------ offers
@@ -90,22 +96,26 @@ internal static class ModMenuPage
 
     private static string? WhyNotTrade() => TradeSession.WhyNot();
 
+    private static string? Anywhere() => TradeAnything ? L.T("Not used while you trade anything, anywhere.") : null;
+
     // ------------------------------------------------------------------ for the rest of the mod
+
+    /// <summary>Whether this player trades this kind of thing at all.</summary>
+    internal static bool Trades(TradeKind kind) => kind switch
+    {
+        TradeKind.Card => TradeCards,
+        TradeKind.Relic => TradeRelics,
+        _ => TradePotions,
+    };
 
     /// <summary>Whether this player wants to trade this kind of thing in this room.</summary>
     internal static bool Wants(TradeKind kind, AbstractRoom room) =>
-        kind switch
-        {
-            TradeKind.Card => TradeCards,
-            TradeKind.Relic => TradeRelics,
-            _ => TradePotions,
-        }
-        && room.RoomType switch
+        Trades(kind) && (TradeAnything || room.RoomType switch
         {
             RoomType.Shop => TradeInShops,
             RoomType.Event => TradeInEvents,
             _ => TradeAfterFights,
-        };
+        });
 
     internal static string Translate(string english) => L.T(english);
 }

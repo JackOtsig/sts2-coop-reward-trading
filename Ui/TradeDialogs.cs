@@ -24,6 +24,8 @@ using Kind = Sts2Ui.Kind;
 internal static class TradeDialogs
 {
     private static Ui.Dialog? _open;
+    private static VBoxContainer? _choices;
+    private const float MostChoices = 520;      // taller lists scroll: a whole deck doesn't fit on screen
 
     /// <summary>A trade dialog is on screen (the Trade button hides meanwhile).</summary>
     public static bool IsOpen => _open is { IsOpen: true };
@@ -40,13 +42,23 @@ internal static class TradeDialogs
         if (NRun.Instance is not { } host) return null;
         _open = new Ui.Dialog(host, heading, body, width: 760);
         _open.Content.AddThemeConstantOverride("separation", 12);
+        var list = _choices = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        list.AddThemeConstantOverride("separation", 12);
+        var scroll = new ScrollContainer
+        {
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, FollowFocus = true,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+        };
+        scroll.AddChild(list);
+        _open.Content.AddChild(scroll);
+        list.MinimumSizeChanged += () =>
+            scroll.CustomMinimumSize = new Vector2(0, Math.Min(list.GetCombinedMinimumSize().Y, MostChoices));
         return _open;
     }
 
-    // One choice in the list: a full-width button (a VBox child fills the width by default).
-    // shortcut: no scrolling, fine for the handful of things one room gives; wrap Content in a ScrollContainer if lists grow.
+    // One choice in the scrolling list: a full-width button (a VBox child fills the width by default).
     private static void Choice(Ui.Dialog dialog, string text, Action onPressed) =>
-        dialog.Content.AddChild(Ui.Button(text, onPressed));
+        _choices?.AddChild(Ui.Button(text, onPressed));
 
     /// <summary>A bare message with just a dismiss button.</summary>
     public static void Notice(string heading, string body)
@@ -74,8 +86,10 @@ internal static class TradeDialogs
     public static void PickOffer(Player partner, List<TradeItem> items, Action<TradeItem> onPicked)
     {
         var dialog = Open(L.F("Offer to {0}", TradeSession.NameOf(partner)),
-            L.T("Pick one of the things you picked up in this room. " +
-                "Cards trade for cards, relics for relics, potions for potions."));
+            ModMenuPage.TradeAnything
+                ? L.T("Pick one of the things you have. Cards trade for cards, relics for relics, potions for potions.")
+                : L.T("Pick one of the things you picked up in this room. " +
+                      "Cards trade for cards, relics for relics, potions for potions."));
         if (dialog is null) return;
 
         foreach (var item in items)
@@ -105,7 +119,9 @@ internal static class TradeDialogs
         };
         string next = myMatching.Count > 0
             ? L.T("Choose one of yours to give back.")
-            : offered.Kind switch
+            : ModMenuPage.TradeAnything
+                ? L.T("You have nothing of the same kind to trade back, so this one cannot go ahead.")
+                : offered.Kind switch
             {
                 TradeKind.Card => L.T("You have no card from this room to trade back, so this one cannot go ahead."),
                 TradeKind.Relic => L.T("You have no relic from this room to trade back, so this one cannot go ahead."),
