@@ -166,8 +166,8 @@ public static class TradeSession
             var offered = new TradeItem(message.offererNetId, (TradeKind)message.kind,
                                         message.index, message.itemName);
 
-            // Only things THIS player picked up in THIS room, and only the matching kind.
-            var matching = RoomAcquisitions.Offerable(me)
+            // Anything of the same kind this player holds: the room rule only limits what is offered.
+            var matching = RoomAcquisitions.Offerable(me, answering: true)
                 .Where(i => i.Kind == offered.Kind).ToList();
 
             if (ModMenuPage.DeclineOffers || (ModMenuPage.DeclineUnmatched && matching.Count == 0) ||

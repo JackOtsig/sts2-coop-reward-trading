@@ -37,8 +37,7 @@ internal static class ModMenuPage
 
     [Category("What you trade (offers of the rest are turned down)")]
     [DisplayName("Anything you have, anywhere")]
-    [Description("Not only what you got in this room: everything you hold, at any time outside a fight. " +
-                 "The other player needs this on too to give you something older back.")]
+    [Description("Offer anything you hold, at any time outside a fight, not only what you got in this room.")]
     public static bool TradeAnything { get; set; } = false;
 
     [Category("What you trade (offers of the rest are turned down)")]
@@ -74,7 +73,7 @@ internal static class ModMenuPage
 
     [Category("Offers")]
     [DisplayName("Turn down offers you can't match")]
-    [Description("Only asks you when you have something of the same kind from this room to give back.")]
+    [Description("Only asks you when you have something of the same kind to give back.")]
     public static bool DeclineUnmatched { get; set; } = false;
 
     [Category("Offers")]

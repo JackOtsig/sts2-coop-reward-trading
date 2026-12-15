@@ -126,13 +126,14 @@ public static class RoomAcquisitions
     /// Everything you gained in this room that you still actually hold, as live inventory slots, minus
     /// what your settings leave out. Resolving late means a traded-away or used item simply stops being
     /// offerable, and a changed setting counts straight away. With "anything, anywhere" on, it's everything you
-    /// hold instead, outside a fight.
+    /// hold instead, outside a fight. <paramref name="answering"/> is the same for an answer to an offer: whoever
+    /// is offered something may give back anything of theirs, so long as it's the same kind.
     /// </summary>
-    public static List<TradeItem> Offerable(Player me, bool ignoreSettings = false)
+    public static List<TradeItem> Offerable(Player me, bool ignoreSettings = false, bool answering = false)
     {
         var result = new List<TradeItem>();
 
-        if (ModMenuPage.TradeAnything)
+        if (ModMenuPage.TradeAnything || answering)
         {
             if (InCombat || CurrentRoom is null) return result;
             foreach (var kind in new[] { TradeKind.Relic, TradeKind.Potion, TradeKind.Card })

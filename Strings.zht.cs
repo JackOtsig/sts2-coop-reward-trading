@@ -45,12 +45,6 @@ internal static partial class L
         ["{0} offers you a relic: {1}."] = "{0}想和你交易一件遺物：{1}。",
         ["{0} offers you a potion: {1}."] = "{0}想和你交易一瓶藥水：{1}。",
         ["Choose one of yours to give back."] = "選擇你的一件同類物品作為交換。",
-        ["You have no card from this room to trade back, so this one cannot go ahead."] =
-            "你在這個房間沒有獲得可用來交換的卡牌，因此無法進行這次交易。",
-        ["You have no relic from this room to trade back, so this one cannot go ahead."] =
-            "你在這個房間沒有獲得可用來交換的遺物，因此無法進行這次交易。",
-        ["You have no potion from this room to trade back, so this one cannot go ahead."] =
-            "你在這個房間沒有獲得可用來交換的藥水，因此無法進行這次交易。",
         ["Give {0}"] = "交出{0}",
         ["Decline"] = "拒絕",
 
@@ -80,8 +74,8 @@ internal static partial class L
         ["Offers are declined for you, without asking."] =
             "自動拒絕交易請求，不再詢問。",
         ["Turn down offers you can't match"] = "拒絕無法交換的請求",
-        ["Only asks you when you have something of the same kind from this room to give back."] =
-            "只有當你在這個房間獲得了可用來交換的同類物品時，才會詢問你。",
+        ["Only asks you when you have something of the same kind to give back."] =
+            "只有當你有可用來交換的同類物品時，才會詢問你。",
         ["Say when your offer is sent"] = "傳送交易請求後提示",
         ["You're always told when an offer is turned down."] = "交易請求被拒絕時，始終會通知你。",
         ["Start a trade"] = "發起交易",
@@ -91,8 +85,8 @@ internal static partial class L
             "按照你對本模組的設定，你在這個房間獲得的東西不參與交易。",
         // Anything, anywhere
         ["Anything you have, anywhere"] = "交易任何東西，在任何地方",
-        ["Not only what you got in this room: everything you hold, at any time outside a fight. The other player needs this on too to give you something older back."] =
-            "不只是在這個房間獲得的東西：戰鬥之外隨時可以交易你擁有的一切。對方也需要開啟此項，才能用較早獲得的東西和你交換。",
+        ["Offer anything you hold, at any time outside a fight, not only what you got in this room."] =
+            "戰鬥之外隨時可以拿你擁有的任何東西來交易，不只是在這個房間獲得的東西。",
         ["Not used while you trade anything, anywhere."] = "開啟“交易任何東西，在任何地方”時不使用此項。",
         ["Trade something you have with another player"] = "與另一名玩家交易你擁有的東西",
         ["Pick one of the things you have. Cards trade for cards, relics for relics, potions for potions."] =

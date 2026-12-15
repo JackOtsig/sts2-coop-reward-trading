@@ -119,14 +119,7 @@ internal static class TradeDialogs
         };
         string next = myMatching.Count > 0
             ? L.T("Choose one of yours to give back.")
-            : ModMenuPage.TradeAnything
-                ? L.T("You have nothing of the same kind to trade back, so this one cannot go ahead.")
-                : offered.Kind switch
-            {
-                TradeKind.Card => L.T("You have no card from this room to trade back, so this one cannot go ahead."),
-                TradeKind.Relic => L.T("You have no relic from this room to trade back, so this one cannot go ahead."),
-                _ => L.T("You have no potion from this room to trade back, so this one cannot go ahead."),
-            };
+            : L.T("You have nothing of the same kind to trade back, so this one cannot go ahead.");
 
         var dialog = Open(L.T("Trade Request"), offer + "\n\n" + next);
         if (dialog is null) return;
